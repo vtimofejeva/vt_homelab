@@ -24,6 +24,20 @@ rsync -av --delete-after "$backup_src" "$backup_dest" \
 2> "$log_path/docker_backup_${current_date}_error.log"
 
 #Monitor if backup worked
-if [ $? -eq 0 ]; then
-    curl -fsS "$healthcheck_url" > /dev/null
-fi
+rsync_status=$?
+
+case $rsync_status in
+    0)
+        echo "Backup completed successfully."
+        curl -fsS "$healthcheck_url" > /dev/null
+        ;;
+    24)
+        echo "Backup completed with non-critical warning: source files vanished."
+        curl -fsS "$healthcheck_url" > /dev/null
+        ;;
+    *)
+        echo "Backup failed! rsync exit code: $rsync_status"
+        curl -fsS "$healthcheck_url/fail" > /dev/null
+        exit "$rsync_status"
+        ;;
+esac
