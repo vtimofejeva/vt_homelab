@@ -12,6 +12,8 @@
       - nginxproxy
       - heimdall
       - kuma
+      - prometheus
+      - grafana
 
   tasks:
 
