@@ -21,7 +21,7 @@ Note: the full non-redacted repos are stored privately.
 - UFW and Firewalld       -  Firewall configuration on the Trixie OS (Pi server) and Fedora (PC) hosts.
 - Backup automation       -  Scheduled backups scripts ensure that both documents and docker volumes are backed up nightly using the systemd units.
 - Disaster recovery       -  In addition to the fully tested Ansible and Scheduled Backups, I have an offline SSD that is also used as a backup storage.
-- Monitoring / alerting   -  Uptime Kuma is used for containers' health monitoring, Healthcheck.io for both Pi Server uptime and Backup scripts. Alerts are emailed to my inbox.
+- Monitoring / alerting   -  Uptime Kuma is used for containers' health monitoring, Healthcheck.io for both Pi Server uptime and Backup scripts. Alerts are emailed. Grafana with Prometheus - for resource usage.
 - Git                     -  Version-controlled infrastructure configuration and automation, with repositories maintained locally and pushed to private GitHub repositories.
 
 # Networking Concepts Addressed
