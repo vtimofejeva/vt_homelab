@@ -1,0 +1,15 @@
+services:
+  grafana:
+    image: grafana/grafana-enterprise
+    container_name: grafana
+    networks:
+      - homenet
+    restart: unless-stopped
+    ports:
+      - 'xxxx:xxxx'
+    volumes:
+      - ./grafana-storage:/var/lib/grafana
+
+networks:
+  homenet:
+    external: true
