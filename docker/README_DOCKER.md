@@ -9,7 +9,9 @@ Until further improvements added to the homelab, there is no redundancy for the 
     Portainer           = container management
     Pi-hole             = DNS
     Ngnix Proxy Manager = SSL with self-signed certificates
-    Uptime Kuma         = monitoring
+    Uptime Kuma         = monitoring uptime of docker containers with alert system
+    Grafana             = detailed monitoring with dashboards
+    Prometheus          = data collection for Grafana
     Joplin Server       = notes that are synced between 3 devices
     File Browser        = storage share for all local devices
     Heimdall            = dashboard
@@ -33,3 +35,4 @@ Uptime Kuma is set to monitor each containers health.
 However, since Kuma is running on the same host, I have added a Healthcheck.io to monitor the uptime of the Pi Server itself.
 (the Healthcheck.io is also monitoring my nightly backups).
 Email Notifications are setup in case of alerts.
+Additionally, Grafana is deployed with Prometheus to provide detailed overview of resource usage of the Pi Server itself.
