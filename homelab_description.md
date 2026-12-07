@@ -33,6 +33,8 @@ Docker Containers:
 - Joplin Server       = notes that are synced between 3 devices
 - File Browser        = storage share for all local devices
 - Heimdall            = dashboard
+- Grafana             = resource usage monitoring
+- Prometheus          = collects data for Grafana
 
 See "docker" directory for files and documentation.
 
@@ -55,6 +57,8 @@ The Healthcheck.io is also monitoring my nightly backups.
 
 Email Notifications are setup in case of alerts.
 
+Grafana with Prometheus provides visual insights into Pi server's resource usage.
+
 # Disaster Recovery - Ansible
 Ansible playbooks created and fully tested during the re-imaging of the OS. 
 
@@ -64,10 +68,9 @@ See "ansible" directory for files and documentation.
 Projects for the current hardware:
 1. Implement VPN to allow access outside local network.
 2. Implement backups log and "previous files" rotation to avoid filling up the disk.
-3. Add Grafana or similar monitoring tool for disk usage monitoring.
-4. Add scheduled filesystem and hardware health checks.
-5. Add scheduled apt updates and upgrades.
-6. Add CCTV software (currently I have only one CCTV camera though).
+3. Add scheduled filesystem and hardware health checks.
+4. Add scheduled apt updates and upgrades.
+5. Add CCTV software (currently I have only one CCTV camera though).
 
 New hardware projects:
 1. Replace the ISP router and purchase a switch - setup VLANs for network segmentation, add Static DNS via DHCP (current limitation forces to setup static DNS addresses directly on the hosts).
