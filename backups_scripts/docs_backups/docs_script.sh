@@ -1,7 +1,7 @@
 #!/bin/bash
 backup_mount="/media/external_drive/"
 backup_src="$backup_mount/storage/documents/"
-backup_dest="/home/__username__/backups/documents/"
+backup_dest="/home/__username__/backups/documents/current/"
 current_date=$(date +%Y-%m-%d)
 log_path="/home/__username__/backups/documents/logs"
 previous_files="/home/__username__/backups/documents/previous_files/$current_date"
