@@ -4,22 +4,28 @@
   become: true
   tasks:
 
-    - name: Create directories on MicroSD to Copy data from HDD
+- name: Create directories on MicroSD to Copy data from HDD
       ansible.builtin.file:
-        path: "/home/__username__/{{ item }}"
+        path: "/home/humblepi/{{ item }}"
         state: directory
       loop:
         - backups/
         - backups/documents
-        - backups/documents/vtimofejeva
+        - backups/documents/current
+        - backups/documents/current/vtimofejeva
+        - backups/documents/current/____
 
     - name: Copy Homelab data from HDD to MicroSD to have a backup
       ansible.builtin.command:
-        cmd: rsync -a /media/external_drive/homelab/ /home/__username__/backups/
+        cmd: rsync -a /media/external_drive/homelab/ /home/humblepi/backups/
 
-    - name: Copy Documents data from HDD to MicroSD to have a backup
+    - name: Copy vtimofejeva Documents data from HDD to MicroSD to have a backup
       ansible.builtin.command:
-        cmd: rsync -a /media/external_drive/storage/documents/vtimofejeva/ /home/__username__/backups/documents/vtimofejeva/
+        cmd: rsync -a /media/external_drive/storage/documents/vtimofejeva/ /home/humblepi/backups/documents/current/vtimofejeva/
+        
+    - name: Copy cdoyle Documents data from HDD to MicroSD to have a backup
+      ansible.builtin.command:
+        cmd: rsync -a /media/external_drive/storage/documents/____/ /home/humblepi/backups/documents/current/____/
 
     - name: Documents Backup script - copy to the exec location
       ansible.builtin.command:
